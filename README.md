@@ -16,7 +16,7 @@ around.
 - **Auto-skip sponsored** — advances past ads automatically.
 - **Auto-unmute** — unmute reels without reaching for the speaker icon.
 - **Skip long reels** — move on once a reel passes your max watch time.
-- **Arrow-key navigation** — `↑` / `↓` jump between reels.
+- **Arrow-key controls** — `↑` / `↓` jump between reels; `→` / `←` open / close comments.
 - **Screenshot** — grab the current frame of a reel as a PNG.
 - **Download** — save the active reel's video (see the note below).
 - **Keyboard toggle** — `Alt+Shift+A` toggles auto-scroll (rebindable).

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Reel Pilot",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Auto-scroll Instagram Reels plus speed control, ad-skip, auto-unmute, long-reel skip, arrow-key navigation, screenshot/download, a hotkey, and a quick creator profile view.",
   "permissions": ["storage", "downloads"],
   "host_permissions": ["https://www.instagram.com/*"],

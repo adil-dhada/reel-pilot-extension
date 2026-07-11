@@ -7,7 +7,7 @@
  *  - Auto-skip sponsored reels.
  *  - Auto-unmute reels.
  *  - Skip reels that run longer than a max duration.
- *  - Arrow-key navigation (Up/Down jump between reels).
+ *  - Arrow-key controls (Up/Down change reels, Right/Left open/close comments).
  *  - Answers the popup's requests: creator profile stats, frame screenshot,
  *    and reel video download. */
 
@@ -135,6 +135,44 @@
     return false;
   }
 
+  // IG renders reel action buttons as SVGs with an aria-label. Find the one whose
+  // label matches, nearest the active reel, and return the clickable wrapper.
+  function nearestActionButton(labels) {
+    const v = getActiveVideo();
+    if (!v) return null;
+    const vr = v.getBoundingClientRect();
+    const vy = vr.top + vr.height / 2;
+    const sel = labels.map((l) => `svg[aria-label="${l}"]`).join(",");
+    let best = null;
+    let bestDist = Infinity;
+    for (const svg of document.querySelectorAll(sel)) {
+      const r = svg.getBoundingClientRect();
+      if (!r.height) continue;
+      const dist = Math.abs(r.top + r.height / 2 - vy);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = svg;
+      }
+    }
+    if (!best) return null;
+    return best.closest('div[role="button"], button, a') || best.parentElement;
+  }
+
+  function openComments() {
+    if (dialogOpen()) return; // already open
+    const btn = nearestActionButton(["Comment", "Comments"]);
+    if (btn) btn.click();
+  }
+
+  function closeComments() {
+    const dlg = document.querySelector('div[role="dialog"]');
+    if (!dlg) return;
+    const close = dlg.querySelector('svg[aria-label="Close"]');
+    const btn = close && (close.closest('div[role="button"], button, a') || close.parentElement);
+    if (btn) btn.click();
+    else document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  }
+
   // --- finish detection: currentTime jumps back to ~start after being near the end ---
   function trackVideo(v) {
     if (tracked.has(v)) return;
@@ -182,15 +220,31 @@
     window.addEventListener(ev, markInteraction, { capture: true, passive: true })
   );
 
-  // Arrow-key navigation: Up/Down jump to the previous/next reel. Skipped while
-  // typing (comment box) or when a dialog is open so it never steals those keys.
+  // Arrow-key controls (governed by the arrowNav setting):
+  //   Up/Down    -> previous/next reel
+  //   Right/Left -> open/close the comments panel
+  // Skipped while typing (comment box) so it never steals those keys.
   window.addEventListener(
     "keydown",
     (e) => {
       if (!settings.arrowNav || !isReelsPage()) return;
-      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       const t = e.target;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        e.stopPropagation();
+        openComments();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeComments();
+        return;
+      }
+
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       if (dialogOpen()) return;
       e.preventDefault();
       e.stopPropagation();

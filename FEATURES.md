@@ -76,11 +76,15 @@ avatar, name, verified/private status, posts / followers / following, and bio.
   would see by visiting the profile).
 - Popup requests it via `chrome.tabs.sendMessage`; content script responds async.
 
-### 8. Arrow-key navigation (v2.1)
+### 8. Arrow-key controls (v2.1, comments added v2.2)
 Up/Down arrow keys jump to the previous/next reel by scrolling the reel container one
-step. Skipped while typing (input/textarea/contenteditable) or when a dialog is open, so
-it never steals those keys. Debounced by `MIN_ADVANCE_GAP_MS`. Toggle via `arrowNav`
-(default on). Shares the programmatic-scroll guard so it doesn't pause auto-scroll.
+step; Right/Left open/close the comments panel. Reel nav is skipped while a dialog is
+open, and all four are skipped while typing (input/textarea/contenteditable) so they
+never steal those keys. Reel nav is debounced by `MIN_ADVANCE_GAP_MS`. Comments open by
+clicking the active reel's "Comment" action button (matched by `aria-label`, nearest the
+active video); close clicks the dialog's "Close" button, falling back to an Escape key
+event. Toggle all of it via `arrowNav` (default on). Shares the programmatic-scroll guard
+so reel nav doesn't pause auto-scroll.
 
 ### 9. Frame screenshot (v2.1)
 Popup "Screenshot" button captures the active reel's current frame to a PNG (via a
