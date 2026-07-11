@@ -24,16 +24,51 @@ around.
 
 See [`FEATURES.md`](FEATURES.md) for the full feature log and backlog.
 
-## Install (unpacked)
+## Install from GitHub (Developer Mode)
 
-1. Clone or download this repo.
-2. Open `chrome://extensions` and enable **Developer mode**.
-3. Click **Load unpacked** and select this folder.
-4. Open [instagram.com/reels](https://www.instagram.com/reels/) and click the Reel Pilot
-   toolbar icon to configure.
+Reel Pilot isn't on the Chrome Web Store — you load it as an unpacked extension.
 
-After changing `manifest.json`, reload the extension at `chrome://extensions` **and**
-refresh the Instagram tab. Content-script-only changes just need a tab refresh.
+### Step 1 — Get the code
+
+**Option A — Download ZIP (no tools needed):**
+
+1. Go to the [repository page](https://github.com/adil-dhada/reel-pilot-extension).
+2. Click the green **Code** button → **Download ZIP**.
+3. Unzip it somewhere permanent (e.g. `Documents\reel-pilot-extension`).
+   Don't delete this folder later — Chrome loads the extension from it every time.
+
+**Option B — Clone with git:**
+
+```bash
+git clone https://github.com/adil-dhada/reel-pilot-extension.git
+```
+
+### Step 2 — Load it into Chrome
+
+1. Open Chrome and go to `chrome://extensions` (paste it into the address bar).
+2. Toggle **Developer mode** on (top-right corner).
+3. Click **Load unpacked** (top-left).
+4. Select the extension folder — the one that contains `manifest.json`
+   (if you downloaded the ZIP, this is the unzipped folder, not the ZIP file).
+5. **Reel Pilot** now appears in your list and its icon in the toolbar. Click the puzzle-
+   piece icon and pin it for quick access.
+
+### Step 3 — Use it
+
+1. Open [instagram.com/reels](https://www.instagram.com/reels/).
+2. Click the Reel Pilot toolbar icon and turn on the features you want.
+
+### Updating
+
+- **ZIP users:** download the latest ZIP, replace your folder's contents, then click the
+  **↻ reload** icon on the Reel Pilot card at `chrome://extensions`.
+- **Git users:** run `git pull` in the folder, then click the same **↻ reload** icon.
+
+> After a `manifest.json` change, reload the extension at `chrome://extensions` **and**
+> refresh the Instagram tab. Content-script-only changes just need a tab refresh.
+
+> **Note:** Chrome may show a "Disable developer-mode extensions" warning on startup —
+> this is normal for any unpacked extension. Just click **Keep** / dismiss it.
 
 ## Settings
 
