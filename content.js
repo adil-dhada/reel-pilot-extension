@@ -285,7 +285,14 @@
       advance("finished");
       return;
     }
-    if (settings.skipLong && settings.maxSeconds > 0 && v.currentTime >= settings.maxSeconds) {
+    // Skip based on the reel's total length, not elapsed time — so an over-length
+    // reel is skipped from the start rather than after watching maxSeconds of it.
+    if (
+      settings.skipLong &&
+      settings.maxSeconds > 0 &&
+      isFinite(v.duration) &&
+      v.duration > settings.maxSeconds
+    ) {
       advance("too long");
     }
   }, TICK_MS);

@@ -31,7 +31,7 @@ Update it whenever a new feature is added (not for bug fixes or minor tweaks).
 | `autoUnmute` | bool | `false` | Unmute reels automatically. |
 | `skipSponsored` | bool | `true` | Auto-advance past sponsored reels. |
 | `skipLong` | bool | `false` | Skip reels that exceed `maxSeconds`. |
-| `maxSeconds` | number | `30` | Watch-time cap when `skipLong` is on. |
+| `maxSeconds` | number | `30` | Max reel length; longer reels are skipped when `skipLong` is on. |
 | `arrowNav` | bool | `true` | Up/Down arrow keys jump between reels. |
 
 ---
@@ -60,8 +60,9 @@ Sets the active reel's `muted = false` (and restores volume) each tick. Independ
 the master toggle.
 
 ### 5. Skip long reels (v2.0)
-When enabled, advances once the active reel's `currentTime` passes `maxSeconds`
-(default 30s). Prevents long reels from stalling the auto-scroll.
+When enabled, advances past any reel whose total length exceeds `maxSeconds`
+(default 30s), skipping it from the start — judged by `video.duration`, not elapsed
+watch time. Prevents long reels from stalling the auto-scroll.
 
 ### 6. Keyboard toggle (v2.0)
 Default hotkey **Alt+Shift+A** toggles auto-scroll, handled by the background worker via
