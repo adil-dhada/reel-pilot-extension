@@ -46,6 +46,10 @@ The download feature saves content from Instagram, whose Terms of Service restri
 others' content without permission. Only save content you have the right to save. This
 tool is provided for personal use; you are responsible for how you use it.
 
+## License
+
+Released under the [MIT License](LICENSE).
+
 ## Tech
 
 No build step, no dependencies — plain JavaScript editing the source files directly.
