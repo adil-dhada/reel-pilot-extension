@@ -15,7 +15,8 @@ around.
 - **Playback speed** — 1x / 1.25x / 1.5x / 2x, reapplied as reels change.
 - **Auto-skip sponsored** — advances past ads automatically.
 - **Auto-unmute** — unmute reels without reaching for the speaker icon.
-- **Skip long reels** — move on once a reel passes your max watch time.
+- **Skip long reels** — skip reels whose total length exceeds your limit, from the start.
+- **Watch-time cap** — move on after watching a set number of seconds of any reel.
 - **Arrow-key controls** — `↑` / `↓` jump between reels; `→` / `←` open / close comments.
 - **Screenshot** — grab the current frame of a reel as a PNG.
 - **Download** — save the active reel's video (see the note below).

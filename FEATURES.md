@@ -32,6 +32,8 @@ Update it whenever a new feature is added (not for bug fixes or minor tweaks).
 | `skipSponsored` | bool | `true` | Auto-advance past sponsored reels. |
 | `skipLong` | bool | `false` | Skip reels that exceed `maxSeconds`. |
 | `maxSeconds` | number | `30` | Max reel length; longer reels are skipped when `skipLong` is on. |
+| `watchCap` | bool | `false` | Move on after watching `capSeconds` of any reel. |
+| `capSeconds` | number | `20` | Watch-time cap per reel when `watchCap` is on. |
 | `arrowNav` | bool | `true` | Up/Down arrow keys jump between reels. |
 
 ---
@@ -98,6 +100,14 @@ active shortcode (from the URL or the nearest reel/post permalink), converts it 
 id, and reads IG's own `/api/v1/media/{id}/info/` endpoint to get the direct
 `video_versions[0].url`, which the background worker downloads as an MP4. Shows a clear
 ToS/rights reminder in the popup — save only content you have the right to.
+
+### 11. Watch-time cap (v2.3)
+When enabled, advances after watching `capSeconds` (default 20s) of the current reel,
+regardless of its total length — a per-reel dwell limit. Complements *Skip long reels*
+(#5): skip-long drops over-length reels from the start by `video.duration`, while the
+watch cap limits time spent on any reel by elapsed `currentTime`. Both can run together;
+skip-long is evaluated first. Only active while auto-scroll is on; respects the pause
+guards.
 
 ---
 

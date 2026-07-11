@@ -30,6 +30,8 @@
     skipSponsored: true,
     skipLong: false,
     maxSeconds: 30,
+    watchCap: false,
+    capSeconds: 20,
     arrowNav: true,
   };
 
@@ -294,6 +296,13 @@
       v.duration > settings.maxSeconds
     ) {
       advance("too long");
+      return;
+    }
+
+    // Watch-time cap: move on after watching capSeconds of the current reel,
+    // regardless of its total length.
+    if (settings.watchCap && settings.capSeconds > 0 && v.currentTime >= settings.capSeconds) {
+      advance("watch cap");
     }
   }, TICK_MS);
 

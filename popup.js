@@ -5,6 +5,8 @@ const DEFAULTS = {
   skipSponsored: true,
   skipLong: false,
   maxSeconds: 30,
+  watchCap: false,
+  capSeconds: 20,
   arrowNav: true,
 };
 
@@ -16,6 +18,8 @@ const el = {
   autoUnmute: document.getElementById("autoUnmute"),
   skipLong: document.getElementById("skipLong"),
   maxSeconds: document.getElementById("maxSeconds"),
+  watchCap: document.getElementById("watchCap"),
+  capSeconds: document.getElementById("capSeconds"),
   arrowNav: document.getElementById("arrowNav"),
   screenshotBtn: document.getElementById("screenshotBtn"),
   downloadBtn: document.getElementById("downloadBtn"),
@@ -49,6 +53,8 @@ chrome.storage.local.get(DEFAULTS, (s) => {
   el.autoUnmute.checked = s.autoUnmute;
   el.skipLong.checked = s.skipLong;
   el.maxSeconds.value = s.maxSeconds;
+  el.watchCap.checked = s.watchCap;
+  el.capSeconds.value = s.capSeconds;
   el.arrowNav.checked = s.arrowNav;
 });
 
@@ -77,6 +83,7 @@ el.speed.addEventListener("click", (e) => {
 el.skipSponsored.addEventListener("change", () => save({ skipSponsored: el.skipSponsored.checked }));
 el.autoUnmute.addEventListener("change", () => save({ autoUnmute: el.autoUnmute.checked }));
 el.skipLong.addEventListener("change", () => save({ skipLong: el.skipLong.checked }));
+el.watchCap.addEventListener("change", () => save({ watchCap: el.watchCap.checked }));
 el.arrowNav.addEventListener("change", () => save({ arrowNav: el.arrowNav.checked }));
 el.maxSeconds.addEventListener("change", () => {
   let n = parseInt(el.maxSeconds.value, 10);
@@ -84,6 +91,13 @@ el.maxSeconds.addEventListener("change", () => {
   if (n > 600) n = 600;
   el.maxSeconds.value = n;
   save({ maxSeconds: n });
+});
+el.capSeconds.addEventListener("change", () => {
+  let n = parseInt(el.capSeconds.value, 10);
+  if (isNaN(n) || n < 3) n = 3;
+  if (n > 600) n = 600;
+  el.capSeconds.value = n;
+  save({ capSeconds: n });
 });
 
 // --- capture / download the current reel ---
