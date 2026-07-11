@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Reel Pilot",
+  "version": "2.1.0",
+  "description": "Auto-scroll Instagram Reels plus speed control, ad-skip, auto-unmute, long-reel skip, arrow-key navigation, screenshot/download, a hotkey, and a quick creator profile view.",
+  "permissions": ["storage", "downloads"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reel Pilot",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-autoscroll": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Toggle Reels auto-scroll on/off"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="logo">▶</span>
+      <h1>Reel Pilot</h1>
+    </div>
+
+    <!-- Master toggle -->
+    <div class="row">
+      <label class="switch">
+        <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </label>
+      <div class="row-label">
+        <span class="label-text">Auto-Scroll</span>
+        <span class="sub" id="status">Off</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Playback speed -->
+    <div class="setting">
+      <span class="setting-label">Playback speed</span>
+      <div class="segment" id="speed">
+        <button data-speed="1" class="seg-btn">1x</button>
+        <button data-speed="1.25" class="seg-btn">1.25x</button>
+        <button data-speed="1.5" class="seg-btn">1.5x</button>
+        <button data-speed="2" class="seg-btn">2x</button>
+      </div>
+    </div>
+
+    <!-- Checkboxes -->
+    <label class="check">
+      <input type="checkbox" id="skipSponsored" />
+      <span>Auto-skip sponsored reels</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="autoUnmute" />
+      <span>Auto-unmute reels</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="skipLong" />
+      <span>Skip reels longer than
+        <input type="number" id="maxSeconds" min="5" max="600" step="5" /> s
+      </span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="arrowNav" />
+      <span>Arrow keys (↑ ↓) jump between reels</span>
+    </label>
+
+    <div class="divider"></div>
+
+    <!-- Capture / download the current reel -->
+    <div class="setting">
+      <span class="setting-label">Current reel</span>
+      <div class="actions">
+        <button class="mini-btn" id="screenshotBtn">Screenshot</button>
+        <button class="mini-btn" id="downloadBtn">Download</button>
+      </div>
+    </div>
+    <p class="sub-status" id="captureStatus"></p>
+    <p class="hint">Saves to <b>Downloads/InstagramReels</b>. Only save content you
+      have the right to — respect creators and Instagram's Terms.</p>
+
+    <div class="divider"></div>
+
+    <!-- Profile quick view -->
+    <div class="setting">
+      <span class="setting-label">Current creator</span>
+      <button class="mini-btn" id="loadProfile">View</button>
+    </div>
+    <div class="profile" id="profile">
+      <p class="hint">Open a reel, then tap <b>View</b> to see the creator's stats here.</p>
+    </div>
+
+    <div class="divider"></div>
+    <p class="hint">Hotkey: <b>Alt+Shift+A</b> toggles auto-scroll. Rebind at
+      <b>chrome://extensions/shortcuts</b>.</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
